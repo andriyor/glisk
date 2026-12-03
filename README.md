@@ -23,6 +23,8 @@ Go backend, React + d3 frontend, shipped as a single small container.
 - **Per-folder rescan** — re-walk just the folder you're looking at (handy
   while you clean one up) without waiting for a full scan.
 - **Contents panel** — the ten largest items in the current folder, with bars.
+- **Hard links counted once** — a file with several hard links is sized at
+  the first path the walk reaches (like `du`); its other paths show 0 bytes.
 - **Bounded + cached** — the tree is projected to a bounded shape (top-K
   children per directory, max depth, small entries folded away) and persisted,
   so the UI loads instantly and memory stays small.
