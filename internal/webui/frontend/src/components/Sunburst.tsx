@@ -5,7 +5,8 @@ import {
     useRef,
 } from "react";
 import * as d3 from "d3";
-// d3 is sideEffects:false, so the bundler drops d3-transition's patch without this.
+// Side-effect import: d3 is marked sideEffects:false, so the bundler drops
+// d3-transition's patch of selection.transition/interrupt without this.
 import "d3-transition";
 import type { TreeNode } from "../types";
 
