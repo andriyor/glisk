@@ -208,6 +208,7 @@ export function App() {
                 {status?.diskTotal ? (
                     <Capacity
                         total={status.diskTotal}
+                        used={status.diskUsed ?? 0}
                         free={status.diskFree ?? 0}
                         mapped={total}
                     />
@@ -411,21 +412,24 @@ function Meter({
 }
 
 // "other" is used space the scan didn't map: files outside the root, excluded
-// or unreadable folders, snapshots, filesystem overhead.
+// or unreadable folders, snapshots, filesystem overhead. Blocks reserved for
+// root are neither used nor free, so the bar leaves them as empty track.
 function Capacity({
     total,
+    used,
     free,
     mapped,
 }: {
     total: number;
+    used: number;
     free: number;
     mapped: number;
 }) {
-    const used = Math.max(0, total - free);
     const shown = Math.min(mapped, used);
     const other = used - shown;
     const pct = (n: number) => `${((n / total) * 100).toFixed(2)}%`;
-    const full = used / total;
+    // Same as df's Use%: reserved blocks count as neither used nor available.
+    const full = used + free > 0 ? used / (used + free) : 0;
     const level = full >= 0.95 ? "crit" : full >= 0.9 ? "warn" : "";
 
     return (

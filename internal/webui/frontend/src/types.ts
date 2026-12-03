@@ -17,6 +17,7 @@ export interface Status {
     progress: number;
     root: string;
     diskTotal?: number;
+    diskUsed?: number;
     diskFree?: number;
     error?: string;
 }
